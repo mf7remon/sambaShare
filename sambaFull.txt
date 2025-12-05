@@ -1,0 +1,27 @@
+sudo apt update
+sudo apt install samba -y
+sudo mkdir -p /srv/samba/public
+sudo chmod -R 777 /srv/samba/public
+sudo chown -R nobody:nogroup /srv/samba/public
+sudo cp /etc/samba/smb.conf /etc/samba/smb.conf.backup
+
+sudo nano /etc/samba/smb.conf
+[Public]
+ path = /srv/samba/public
+ browseable = yes
+ read only = no
+ guest ok = yes
+ force user = nobody
+Save:
+CTRL + O → ENTER → CTRL + X
+
+sudo testparm
+sudo systemctl restart smbd nmbd
+sudo systemctl enable smbd
+sudo ufw allow samba
+sudo ufw status
+systemctl status smbd
+sudo ss -tulpn | grep smb
+sudo ss -tulpn | grep 445
+ip a
+net use * /delete /y
